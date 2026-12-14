@@ -20,11 +20,14 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - name: Build debug APK
+      - name: Unzip project and build debug APK
         run: |
+          mkdir proj
+          unzip -q "$(find . -maxdepth 1 -name '*.zip' | head -1)" -d proj
+          cd proj
           gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
           name: OfflinePlayer-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: proj/app/build/outputs/apk/debug/*.apk
